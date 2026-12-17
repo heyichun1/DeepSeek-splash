@@ -33,11 +33,17 @@ dsh plugin --profile desktop add "link:/绝对路径/dsh-splash-4s"
 
 ### 从 GitHub
 
-```sh
-dsh plugin --profile desktop add "github:<用户名>/DeepSeek-splash"
+在 DSH 的 **插件 → 添加插件** 里粘贴：
+
+```
+github:heyichun1/DeepSeek-splash
 ```
 
-发布到 GitHub 后在 DSH 插件页粘贴 `github:<用户名>/DeepSeek-splash` 即可。
+或命令行：
+
+```sh
+dsh plugin --profile desktop add "github:heyichun1/DeepSeek-splash"
+```
 
 ## 文件结构
 
