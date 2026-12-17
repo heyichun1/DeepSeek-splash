@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-splash
+      name: '@local/dsh-splash'

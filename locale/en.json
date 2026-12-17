@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Splash animation",
+    "description": "Plays a four-second startup animation over the whole window each time the app launches. The artwork follows the current light or dark theme; click anywhere on it to skip. It plays once per launch and does not replay on an ordinary page reload."
+  }
+}
