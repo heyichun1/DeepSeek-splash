@@ -7,12 +7,6 @@ window.__ModuleLoader__.load({
     const WINDOW_FLAG = '__dshSplashPlayed';
     const TOTAL = 4000;
     const FADE = 600;
-    const REDUCED_TOTAL = 900;
-    const REDUCED_FADE = 200;
-
-    function prefersReduced() {
-      try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
-    }
 
     function isPageReload() {
       try {
@@ -36,7 +30,6 @@ window.__ModuleLoader__.load({
       '@keyframes dsh-splash-name-in{0%{opacity:0;letter-spacing:.55em}100%{opacity:1;letter-spacing:.3em}}',
       '@keyframes dsh-splash-bar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}',
       '@keyframes dsh-splash-breathe{0%,100%{opacity:.5}50%{opacity:1}}',
-      '@media (prefers-reduced-motion: reduce){.dsh-splash{transition:none}.dsh-splash-glow,.dsh-splash-mark,.dsh-splash-ring,.dsh-splash-name,.dsh-splash-bar i{animation:none}}',
     ].join('\n');
 
     function Splash() {
@@ -48,9 +41,6 @@ window.__ModuleLoader__.load({
         return 'show';
       });
       const rootRef = React.useRef(null);
-      const reduce = prefersReduced();
-      const total = reduce ? REDUCED_TOTAL : TOTAL;
-      const fade = reduce ? REDUCED_FADE : FADE;
 
       React.useEffect(function () {
         if (phase !== 'show') return undefined;
@@ -58,20 +48,22 @@ window.__ModuleLoader__.load({
         if (rootRef.current) {
           try { rootRef.current.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
         }
-        const fadeTimer = setTimeout(function () { setPhase('closing'); }, total - fade);
-        const endTimer = setTimeout(function () { setPhase('done'); }, total);
+        // Always play the full 4 seconds. This plugin is ornament the user opted into,
+        // so it does not shorten itself when Windows "animation effects" is off.
+        const fadeTimer = setTimeout(function () { setPhase('closing'); }, TOTAL - FADE);
+        const endTimer = setTimeout(function () { setPhase('done'); }, TOTAL);
         return function () {
           clearTimeout(fadeTimer);
           clearTimeout(endTimer);
         };
-        // The splash runs once per mount; duration is read at mount time.
+        // The splash runs once per mount; duration is fixed at mount time.
         // eslint-disable-next-line react-hooks/exhaustive-deps
       }, []);
 
       React.useEffect(function () {
         if (phase !== 'closing') return undefined;
-        // Fallback for when transitionend never fires (reduced motion, background throttling).
-        const timer = setTimeout(function () { setPhase('done'); }, fade + 250);
+        // Fallback for when transitionend never fires (background throttling).
+        const timer = setTimeout(function () { setPhase('done'); }, FADE + 250);
         return function () { clearTimeout(timer); };
         // eslint-disable-next-line react-hooks/exhaustive-deps
       }, [phase]);
